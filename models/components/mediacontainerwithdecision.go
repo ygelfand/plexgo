@@ -830,11 +830,11 @@ type MediaContainerWithDecisionStream struct {
 	// Indicates if this stream is default.
 	Default *bool `json:"default,omitempty"`
 	// ReplayGain album gain in dB.
-	AlbumGain *float64 `json:"albumGain,omitempty"`
+	AlbumGain *StringFloat64 `json:"albumGain,omitempty"`
 	// ReplayGain album peak amplitude.
-	AlbumPeak *float64 `json:"albumPeak,omitempty"`
+	AlbumPeak *StringFloat64 `json:"albumPeak,omitempty"`
 	// ReplayGain album dynamic range in dB.
-	AlbumRange *float64 `json:"albumRange,omitempty"`
+	AlbumRange *StringFloat64 `json:"albumRange,omitempty"`
 	// Audio channel layout.
 	AudioChannelLayout *string `json:"audioChannelLayout,omitempty"`
 	// Bit depth of the video stream.
@@ -895,7 +895,7 @@ type MediaContainerWithDecisionStream struct {
 	// Frame rate of the stream.
 	FrameRate *float32 `json:"frameRate,omitempty"`
 	// Track replay gain in dB.
-	Gain             *float64 `json:"gain,omitempty"`
+	Gain             *StringFloat64 `json:"gain,omitempty"`
 	HasScalingMatrix *bool    `json:"hasScalingMatrix,omitempty"`
 	// Indicates whether header compression is enabled.
 	HeaderCompression *bool `json:"headerCompression,omitempty"`
@@ -920,7 +920,7 @@ type MediaContainerWithDecisionStream struct {
 	// Integrated loudness in LUFS. Plex may return a numeric value as a number or numeric string, or the sentinel string "-inf".
 	Loudness *MediaContainerWithDecisionLoudness `json:"loudness,omitempty"`
 	// Loudness range in LU.
-	Lra *float64 `json:"lra,omitempty"`
+	Lra *StringFloat64 `json:"lra,omitempty"`
 	// Minimum lines in the lyric file.
 	MinLines *int64 `json:"minLines,omitempty"`
 	// Indicates if this is the original stream.
@@ -948,7 +948,7 @@ type MediaContainerWithDecisionStream struct {
 	SourceKey *string `json:"sourceKey,omitempty"`
 	// Loudness ramp start type.
 	StartRamp        *string                              `json:"startRamp,omitempty"`
-	StreamIdentifier *int64                               `json:"streamIdentifier,omitempty"`
+	StreamIdentifier *StringInt                           `json:"streamIdentifier,omitempty"`
 	StreamType       MediaContainerWithDecisionStreamType `json:"streamType"`
 	// Whether lyrics are timestamped.
 	Timed *MediaContainerWithDecisionTimed `json:"timed,omitempty"`
@@ -997,21 +997,21 @@ func (m *MediaContainerWithDecisionStream) GetDefault() *bool {
 	return m.Default
 }
 
-func (m *MediaContainerWithDecisionStream) GetAlbumGain() *float64 {
+func (m *MediaContainerWithDecisionStream) GetAlbumGain() *StringFloat64 {
 	if m == nil {
 		return nil
 	}
 	return m.AlbumGain
 }
 
-func (m *MediaContainerWithDecisionStream) GetAlbumPeak() *float64 {
+func (m *MediaContainerWithDecisionStream) GetAlbumPeak() *StringFloat64 {
 	if m == nil {
 		return nil
 	}
 	return m.AlbumPeak
 }
 
-func (m *MediaContainerWithDecisionStream) GetAlbumRange() *float64 {
+func (m *MediaContainerWithDecisionStream) GetAlbumRange() *StringFloat64 {
 	if m == nil {
 		return nil
 	}
@@ -1235,7 +1235,7 @@ func (m *MediaContainerWithDecisionStream) GetFrameRate() *float32 {
 	return m.FrameRate
 }
 
-func (m *MediaContainerWithDecisionStream) GetGain() *float64 {
+func (m *MediaContainerWithDecisionStream) GetGain() *StringFloat64 {
 	if m == nil {
 		return nil
 	}
@@ -1326,7 +1326,7 @@ func (m *MediaContainerWithDecisionStream) GetLoudness() *MediaContainerWithDeci
 	return m.Loudness
 }
 
-func (m *MediaContainerWithDecisionStream) GetLra() *float64 {
+func (m *MediaContainerWithDecisionStream) GetLra() *StringFloat64 {
 	if m == nil {
 		return nil
 	}
@@ -1431,7 +1431,7 @@ func (m *MediaContainerWithDecisionStream) GetStartRamp() *string {
 	return m.StartRamp
 }
 
-func (m *MediaContainerWithDecisionStream) GetStreamIdentifier() *int64 {
+func (m *MediaContainerWithDecisionStream) GetStreamIdentifier() *StringInt {
 	if m == nil {
 		return nil
 	}

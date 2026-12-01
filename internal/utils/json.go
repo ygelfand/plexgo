@@ -237,7 +237,7 @@ func UnmarshalJSON(b []byte, v interface{}, tag reflect.StructTag, topLevel bool
 
 			if ok {
 				if err := unmarshalValue(value, fieldVal, field.Tag); err != nil {
-					return err
+					return at(fieldName, err)
 				}
 			}
 		}
@@ -262,7 +262,7 @@ func UnmarshalJSON(b []byte, v interface{}, tag reflect.StructTag, topLevel bool
 					val := reflect.New(typeOfMap.Elem())
 
 					if err := unmarshalValue(value, val, additionalPropertiesField.Tag); err != nil {
-						return err
+						return at(key, err)
 					}
 
 					if val.Elem().Type().String() == typeOfMap.Elem().String() {
@@ -583,7 +583,7 @@ func unmarshalValue(value json.RawMessage, v reflect.Value, tag reflect.StructTa
 			itemVal := reflect.New(typ.Elem())
 
 			if err := unmarshalValue(value, itemVal, tag); err != nil {
-				return err
+				return at("["+k+"]", err)
 			}
 
 			m.SetMapIndex(reflect.ValueOf(k), itemVal.Elem())
@@ -618,7 +618,7 @@ func unmarshalValue(value json.RawMessage, v reflect.Value, tag reflect.StructTa
 			itemVal := reflect.New(typ.Elem())
 
 			if err := unmarshalValue(value, itemVal, tag); err != nil {
-				return err
+				return at("["+strconv.Itoa(index)+"]", err)
 			}
 
 			arrVal.Index(index).Set(itemVal.Elem())

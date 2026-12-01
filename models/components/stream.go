@@ -610,11 +610,11 @@ type Stream struct {
 	// Indicates if this stream is default.
 	Default *bool `json:"default,omitempty"`
 	// ReplayGain album gain in dB.
-	AlbumGain *float64 `json:"albumGain,omitempty"`
+	AlbumGain *StringFloat64 `json:"albumGain,omitempty"`
 	// ReplayGain album peak amplitude.
-	AlbumPeak *float64 `json:"albumPeak,omitempty"`
+	AlbumPeak *StringFloat64 `json:"albumPeak,omitempty"`
 	// ReplayGain album dynamic range in dB.
-	AlbumRange *float64 `json:"albumRange,omitempty"`
+	AlbumRange *StringFloat64 `json:"albumRange,omitempty"`
 	// Audio channel layout.
 	AudioChannelLayout *string `json:"audioChannelLayout,omitempty"`
 	// Bit depth of the video stream.
@@ -675,7 +675,7 @@ type Stream struct {
 	// Frame rate of the stream.
 	FrameRate *float32 `json:"frameRate,omitempty"`
 	// Track replay gain in dB.
-	Gain             *float64 `json:"gain,omitempty"`
+	Gain             *StringFloat64 `json:"gain,omitempty"`
 	HasScalingMatrix *bool    `json:"hasScalingMatrix,omitempty"`
 	// Indicates whether header compression is enabled.
 	HeaderCompression *bool `json:"headerCompression,omitempty"`
@@ -700,7 +700,7 @@ type Stream struct {
 	// Integrated loudness in LUFS. Plex may return a numeric value as a number or numeric string, or the sentinel string "-inf".
 	Loudness *Loudness `json:"loudness,omitempty"`
 	// Loudness range in LU.
-	Lra *float64 `json:"lra,omitempty"`
+	Lra *StringFloat64 `json:"lra,omitempty"`
 	// Minimum lines in the lyric file.
 	MinLines *int64 `json:"minLines,omitempty"`
 	// Indicates if this is the original stream.
@@ -775,21 +775,21 @@ func (s *Stream) GetDefault() *bool {
 	return s.Default
 }
 
-func (s *Stream) GetAlbumGain() *float64 {
+func (s *Stream) GetAlbumGain() *StringFloat64 {
 	if s == nil {
 		return nil
 	}
 	return s.AlbumGain
 }
 
-func (s *Stream) GetAlbumPeak() *float64 {
+func (s *Stream) GetAlbumPeak() *StringFloat64 {
 	if s == nil {
 		return nil
 	}
 	return s.AlbumPeak
 }
 
-func (s *Stream) GetAlbumRange() *float64 {
+func (s *Stream) GetAlbumRange() *StringFloat64 {
 	if s == nil {
 		return nil
 	}
@@ -1013,7 +1013,7 @@ func (s *Stream) GetFrameRate() *float32 {
 	return s.FrameRate
 }
 
-func (s *Stream) GetGain() *float64 {
+func (s *Stream) GetGain() *StringFloat64 {
 	if s == nil {
 		return nil
 	}
@@ -1104,7 +1104,7 @@ func (s *Stream) GetLoudness() *Loudness {
 	return s.Loudness
 }
 
-func (s *Stream) GetLra() *float64 {
+func (s *Stream) GetLra() *StringFloat64 {
 	if s == nil {
 		return nil
 	}
